@@ -2,18 +2,33 @@ using UnityEngine;
 
 namespace MultimeterTrainingSimulator
 {
-    public class SlotComponent : MonoBehaviour
+    public class SlotComponent : MonoBehaviour, ISocket
     {
-        // Start is called once before the first execution of Update after the MonoBehaviour is created
-        void Start()
-        {
-        
-        }
+        #region Inspector Variables
+        [SerializeField] private GameObject _highlightVisualObj;
+        #endregion
 
-        // Update is called once per frame
-        void Update()
+        #region Private Variables
+
+        #endregion
+
+        #region Public Variables
+
+        #endregion
+
+        #region Monobehaviour Methods
+
+        #endregion
+
+        #region Private Methods
+
+        #endregion
+
+        #region Public Methods
+        internal void SetHighlightStatus(bool status)
         {
-        
+            _highlightVisualObj.SetActive(status);
         }
+        #endregion
     }
 }

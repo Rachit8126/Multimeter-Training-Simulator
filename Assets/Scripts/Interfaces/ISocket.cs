@@ -1,6 +1,6 @@
 namespace MultimeterTrainingSimulator
 {
-    public interface IAttachable
+    public interface ISocket
     {
 
     }

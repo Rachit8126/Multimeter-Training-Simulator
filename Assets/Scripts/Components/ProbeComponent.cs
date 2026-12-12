@@ -4,7 +4,7 @@ namespace MultimeterTrainingSimulator
 {
     public class ProbeComponent : MonoBehaviour, IDragable
     {
-        #region Serialized Fields
+        #region Inspector Variables
         [SerializeField] private Vector3 _pickedUpRotation;
         #endregion
 
