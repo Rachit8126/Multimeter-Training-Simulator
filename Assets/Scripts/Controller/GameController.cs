@@ -67,6 +67,11 @@ namespace MultimeterTrainingSimulator.Controller
             GetView<GameView>().AddReading(slotType1, slotType2, value);
             _calculatedSlotList.Add((slotType1, slotType2));
         }
+
+        internal void OnSubmitted(bool choice)
+        {
+            GetView<GameView>().ShowGameOver(_calculatedSlotList.Count == 2 && choice);
+        }
         #endregion Public Methods
     }
 }
