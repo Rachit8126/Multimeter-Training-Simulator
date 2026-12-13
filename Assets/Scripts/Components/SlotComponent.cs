@@ -6,6 +6,7 @@ namespace MultimeterTrainingSimulator
     {
         #region Inspector Variables
         [SerializeField] private GameObject _highlightVisualObj;
+        [SerializeField] private Transform attachmentTransform;
         #endregion
 
         #region Private Variables
@@ -28,6 +29,16 @@ namespace MultimeterTrainingSimulator
         internal void SetHighlightStatus(bool status)
         {
             _highlightVisualObj.SetActive(status);
+        }
+
+        public Vector3 GetAttachmentPosition()
+        {
+            return attachmentTransform.position;
+        }
+
+        public void OnFilled()
+        {
+
         }
         #endregion
     }

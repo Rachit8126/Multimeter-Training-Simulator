@@ -41,6 +41,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2345125923781437227}
+  - component: {fileID: 6544056665235671056}
   - component: {fileID: 8063890160728549840}
   m_Layer: 0
   m_Name: Slot
@@ -63,8 +64,30 @@ Transform:
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 6575010754371039490}
+  - {fileID: 5511315824795700047}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!135 &6544056665235671056
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2341292078258324743}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.01
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &8063890160728549840
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -77,6 +100,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95a10f3ed92716f4b941814afd46fb1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MultimeterTrainingSimulator.SlotComponent
+  _highlightVisualObj: {fileID: 520885523279289666}
+  attachmentTransform: {fileID: 5511315824795700047}
 --- !u!1 &3113560735740346455
 GameObject:
   m_ObjectHideFlags: 0
@@ -189,3 +214,34 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &3203225294676530807
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5511315824795700047}
+  m_Layer: 0
+  m_Name: AttachmentTransform
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5511315824795700047
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3203225294676530807}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 2345125923781437227}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
