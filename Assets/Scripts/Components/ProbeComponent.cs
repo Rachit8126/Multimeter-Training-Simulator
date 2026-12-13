@@ -1,4 +1,6 @@
 using DG.Tweening;
+using MultimeterTrainingSimulator.Model;
+using MultimeterTrainingSimulator.View;
 using UnityEngine;
 using Utils;
 
@@ -7,6 +9,7 @@ namespace MultimeterTrainingSimulator
     public class ProbeComponent : MonoBehaviour, IDragable
     {
         #region Inspector Variables
+        [SerializeField] private ProbeType _probeType;
         [SerializeField] private Vector3 _pickedUpRotation;
         [SerializeField] private float _pickedUpXPosition;
         [Header("Interaction Pin")]
@@ -15,11 +18,17 @@ namespace MultimeterTrainingSimulator
         #endregion
 
         #region Private Variables
+        private MultimeterView _multimeterView;
+        private SlotComponent _connectedSlotComponent;
         private Vector3 _initialPosition;
         private Vector3 _initialRotation;
         #endregion
 
         #region Public Variables
+        public ProbeType Probetype
+        {
+            get => _probeType; private set => _probeType = value;
+        }
         #endregion
 
         #region Monobehavior Methods
@@ -36,7 +45,7 @@ namespace MultimeterTrainingSimulator
         #endregion
 
         #region Private Methods
-        private bool TryGetSocket(out ISocket result)
+        private bool TryGetSocket(out SlotComponent result)
         {
             Collider[] collidersArray = new Collider[10];
             int colliderCount = Physics.OverlapSphereNonAlloc(_pinTransform.position, _pinRadius, collidersArray);
@@ -57,10 +66,10 @@ namespace MultimeterTrainingSimulator
 
                 LoggerUtility.LogInEditor($"Searching Slot! {collider.name}", Color.yellow);
 
-                if (collider.TryGetComponent<ISocket>(out ISocket socket))
+                if (collider.TryGetComponent<SlotComponent>(out SlotComponent slotComponent))
                 {
                     LoggerUtility.LogInEditor("Slot Found!", Color.green);
-                    result = socket;
+                    result = slotComponent;
                     return true;
                 }
             }
@@ -70,14 +79,24 @@ namespace MultimeterTrainingSimulator
         #endregion
 
         #region Public Methods
+        public void Initialize(MultimeterView multimeterView)
+        {
+            _multimeterView = multimeterView;
+            _connectedSlotComponent = null;
+        }
+
         public void OnDropped()
         {
-            if (TryGetSocket(out ISocket socket))
+            if (TryGetSocket(out SlotComponent slotComponent))
             {
                 LoggerUtility.LogInEditor("Slot Found!", Color.green);
 
-                transform.DOMove(socket.GetAttachmentPosition(), 0.1f);
-                socket.OnFilled();
+                transform.DOMove(slotComponent.GetAttachmentPosition(), 0.1f);
+                slotComponent.OnFilled();
+
+                _connectedSlotComponent = slotComponent;
+
+                _multimeterView.OnProbeConnected(this, _connectedSlotComponent);
 
                 return;
             }
@@ -88,6 +107,12 @@ namespace MultimeterTrainingSimulator
 
         public void OnPickedUp()
         {
+            if (_connectedSlotComponent)
+            {
+                _connectedSlotComponent = null;
+                _multimeterView.OnProbeDisconnected(this, _connectedSlotComponent);
+            }
+
             transform.DORotate(_pickedUpRotation, 0.1f);
 
             transform.DOMoveX(_pickedUpXPosition, 0.1f);

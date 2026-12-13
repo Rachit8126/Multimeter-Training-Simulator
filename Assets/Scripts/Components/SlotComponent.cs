@@ -1,12 +1,14 @@
+using MultimeterTrainingSimulator.Model;
 using UnityEngine;
 
 namespace MultimeterTrainingSimulator
 {
-    public class SlotComponent : MonoBehaviour, ISocket
+    public class SlotComponent : MonoBehaviour
     {
         #region Inspector Variables
         [SerializeField] private GameObject _highlightVisualObj;
         [SerializeField] private Transform attachmentTransform;
+        [SerializeField] private SlotType _slotType;
         #endregion
 
         #region Private Variables
@@ -14,7 +16,7 @@ namespace MultimeterTrainingSimulator
         #endregion
 
         #region Public Variables
-
+        public SlotType Slottype { get => _slotType; private set => _slotType = value; }
         #endregion
 
         #region Monobehaviour Methods

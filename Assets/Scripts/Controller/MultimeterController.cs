@@ -1,5 +1,5 @@
 using Common;
-using UnityEngine;
+using MultimeterTrainingSimulator.View;
 
 namespace MultimeterTrainingSimulator.Controller
 {
@@ -12,6 +12,8 @@ namespace MultimeterTrainingSimulator.Controller
         #endregion Public Variables
 
         #region Private Variables
+        private SlotComponent _redSlotComponent;
+        private SlotComponent _blackSlotComponent;
         #endregion Private Variables
 
         #region Monobehaviour Methods
@@ -23,12 +25,48 @@ namespace MultimeterTrainingSimulator.Controller
         #region Public Methods
         public override void OnGameStart()
         {
-            
+            view.SetController(this);
+            view.OnGameStart();
         }
 
         public override void OnGameOver()
         {
-            
+
+        }
+
+        internal void OnProbeConnected(ProbeComponent probeComponent, SlotComponent slotComponent)
+        {
+            if (probeComponent.Probetype == Model.ProbeType.RED)
+            {
+                _redSlotComponent = slotComponent;
+            }
+
+            if (probeComponent.Probetype == Model.ProbeType.BLACK)
+            {
+                _blackSlotComponent = slotComponent;
+            }
+
+            if (_redSlotComponent && _blackSlotComponent)
+            {
+                float resistance = GetGameController<GameController>().GetResistance(_redSlotComponent.Slottype, _blackSlotComponent.Slottype);
+
+                GetView<MultimeterView>().SetMultimeterReading(resistance);
+            }
+        }
+
+        internal void OnProbeDisconnected(ProbeComponent probeComponent, SlotComponent _)
+        {
+            if (probeComponent.Probetype == Model.ProbeType.RED)
+            {
+                _redSlotComponent = null;
+            }
+
+            if (probeComponent.Probetype == Model.ProbeType.BLACK)
+            {
+                _blackSlotComponent = null;
+            }
+
+            GetView<MultimeterView>().SetMultimeterReading(0);
         }
         #endregion Public Methods
     }
