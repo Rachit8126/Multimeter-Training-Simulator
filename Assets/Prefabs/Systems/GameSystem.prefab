@@ -78,6 +78,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MultimeterTrainingSimulator.Controller.GameController
   view: {fileID: 2646388286749578238}
+  _multimeterController: {fileID: 0}
+  _motorController: {fileID: 0}
 --- !u!1 &8015882795744794960
 GameObject:
   m_ObjectHideFlags: 0
@@ -122,3 +124,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc6a2511fc171e04db406a44e2640ab2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MultimeterTrainingSimulator.View.GameView
+  readingsTextList:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}

@@ -51,6 +51,11 @@ namespace MultimeterTrainingSimulator.Controller
                 float resistance = GetGameController<GameController>().GetResistance(_redSlotComponent.Slottype, _blackSlotComponent.Slottype);
 
                 GetView<MultimeterView>().SetMultimeterReading(resistance);
+
+                if (resistance != 0)
+                {
+                    GetGameController<GameController>().AddReading(_redSlotComponent.Slottype, _blackSlotComponent.Slottype, resistance);
+                }
             }
         }
 

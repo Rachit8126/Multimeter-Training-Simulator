@@ -1,5 +1,7 @@
 using Common;
 using MultimeterTrainingSimulator.Model;
+using MultimeterTrainingSimulator.View;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace MultimeterTrainingSimulator.Controller
@@ -15,6 +17,7 @@ namespace MultimeterTrainingSimulator.Controller
         #endregion Public Variables
 
         #region Private Variables
+        private List<(SlotType, SlotType)> _calculatedSlotList;
         #endregion Private Variables
 
         #region Monobehaviour Methods
@@ -32,6 +35,11 @@ namespace MultimeterTrainingSimulator.Controller
         #region Public Methods
         public override void OnGameStart()
         {
+            _calculatedSlotList = new();
+
+            view.SetController(this);
+            view.OnGameStart();
+
             _multimeterController.SetHubController(this);
             _multimeterController.OnGameStart();
 
@@ -44,9 +52,20 @@ namespace MultimeterTrainingSimulator.Controller
 
         }
 
-        public float GetResistance(SlotType slotType_1, SlotType slotType_2)
+        internal float GetResistance(SlotType slotType_1, SlotType slotType_2)
         {
             return _motorController.GetResistance((slotType_1, slotType_2));
+        }
+
+        internal void AddReading(SlotType slotType1, SlotType slotType2, float value)
+        {
+            if (_calculatedSlotList.Contains((slotType1, slotType2)))
+            {
+                return;
+            }
+
+            GetView<GameView>().AddReading(slotType1, slotType2, value);
+            _calculatedSlotList.Add((slotType1, slotType2));
         }
         #endregion Public Methods
     }
