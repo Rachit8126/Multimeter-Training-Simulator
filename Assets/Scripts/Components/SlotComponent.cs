@@ -12,10 +12,10 @@ namespace MultimeterTrainingSimulator
         #endregion
 
         #region Private Variables
-
         #endregion
 
         #region Public Variables
+        public ProbeComponent CurrentProbeComponent { private set; get; }
         public SlotType Slottype { get => _slotType; private set => _slotType = value; }
         #endregion
 
@@ -33,14 +33,19 @@ namespace MultimeterTrainingSimulator
             _highlightVisualObj.SetActive(status);
         }
 
-        public Vector3 GetAttachmentPosition()
+        internal Vector3 GetAttachmentPosition()
         {
             return attachmentTransform.position;
         }
 
-        public void OnFilled()
+        internal void OnFilled(ProbeComponent probeComponent)
         {
+            CurrentProbeComponent = probeComponent;
+        }
 
+        internal void SetSlotFree()
+        {
+            CurrentProbeComponent = null;
         }
         #endregion
     }

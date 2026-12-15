@@ -68,6 +68,11 @@ namespace MultimeterTrainingSimulator
 
                 if (collider.TryGetComponent<SlotComponent>(out SlotComponent slotComponent))
                 {
+                    if (slotComponent.CurrentProbeComponent)
+                    {
+                        return false;
+                    }
+
                     LoggerUtility.LogInEditor("Slot Found!", Color.green);
                     result = slotComponent;
                     return true;
@@ -92,7 +97,7 @@ namespace MultimeterTrainingSimulator
                 LoggerUtility.LogInEditor("Slot Found!", Color.green);
 
                 transform.DOMove(slotComponent.GetAttachmentPosition(), 0.1f);
-                slotComponent.OnFilled();
+                slotComponent.OnFilled(this);
 
                 _connectedSlotComponent = slotComponent;
 
@@ -109,6 +114,7 @@ namespace MultimeterTrainingSimulator
         {
             if (_connectedSlotComponent)
             {
+                _connectedSlotComponent.SetSlotFree();
                 _connectedSlotComponent = null;
                 _multimeterView.OnProbeDisconnected(this, _connectedSlotComponent);
             }
