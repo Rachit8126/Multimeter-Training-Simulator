@@ -54,6 +54,7 @@ namespace MultimeterTrainingSimulator.Controller
 
                 if (resistance != 0)
                 {
+                    AudioManager.Instance.PlaySfx(SfxType.BEEP);
                     GetGameController<GameController>().AddReading(_redSlotComponent.Slottype, _blackSlotComponent.Slottype, resistance);
                 }
             }
