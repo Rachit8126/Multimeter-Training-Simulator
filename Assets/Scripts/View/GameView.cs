@@ -120,7 +120,7 @@ namespace MultimeterTrainingSimulator.View
             string slotName1 = GetFormatedWireName(slotType1);
             string slotName2 = GetFormatedWireName(slotType2);
 
-            readingsTextList[currentReadingIndex].text = $"{slotName1} + {slotName2} = {value}MΩ";
+            readingsTextList[currentReadingIndex].text = $"{slotName1} + {slotName2} = {value} Ω";
 
             currentReadingIndex++;
         }
